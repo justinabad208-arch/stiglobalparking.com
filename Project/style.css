@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7f8fa;
+  color: #003d99;
+  display: flex;
+  flex-direction: column;
+  background-image: url('PIC.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+ 
+header {
+  background-color: #003366;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #FCE300;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+}
+ 
+header h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+ 
+header h1 span {
+  color: #FCE300;
+  text-shadow: 1px 1px 2px #002244;
+}
+ 
+header img {
+  height: 60px;
+  border-radius: 8px;
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.4));
+}
+ 
+nav {
+  background-color: #FFFFFF;
+  border-bottom: 4px solid #003366;
+  display: flex;
+  padding: 1rem 2rem;
+  gap: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #004a99;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  overflow-x: auto;
+  transition: background-color 0.4s ease;
+}
+ 
+nav:hover {
+  background-color: #F9F9F9;
+}
+ 
+nav .active {
+  border-bottom: 6px solid #FCE300;
+  color: #003366;
+}
+ 
+nav .hidden {
+  display: none;
+}
+ 
+main {
+  flex-grow: 1;
+  padding: 3rem 3rem 4rem 3rem;
+  overflow-y: auto;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+ 
+.tab-content {
+  display: none;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 3rem;
+  border-radius: 16px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+ 
+.tab-content.active {
+  display: block;
+  animation: strongFadeIn 0.4s ease-in forwards;
+}
+ 
+@keyframes strongFadeIn {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+ 
+h2, h3 {
+  font-weight: 700;
+  color: #003366;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1.2px;
+}
+ 
+#home h2 {
+  text-align: center;
+}
+ 
+label {
+  display: block;
+  margin: 1.5rem 0 0.6rem 0;
+  font-weight: 600;
+  color: #004a99;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+ 
+input[type='text'],
+input[type='password'],
+select {
+  padding: 0.85rem 1rem;
+  width: 100%;
+  max-width: 400px;
+  border: 3px solid #003366;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  color: #003366;
+  transition: border-color 0.3s ease, box-shadow 0.4s ease;
+  background: #fefefe;
+}
+ 
+input[type='text']:focus,
+input[type='password']:focus,
+select:focus {
+  border-color: #FCE300;
+  box-shadow: 0 0 10px #FCE300;
+  outline: none;
+  background-color: #fffdcc;
+}
+ 
+button {
+  margin-top: 2rem;
+  padding: 1rem 3rem;
+  background-color: #004a99;
+  color: #FCE300;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 6px 15px rgba(0, 74, 153, 0.5);
+  transition: background-color 0.4s ease, transform 0.25s ease;
+  user-select: none;
+}
+ 
+button:hover {
+  background-color: #003366;
+  box-shadow: 0 9px 25px rgba(0, 51, 102, 0.7);
+  transform: translateY(-3px);
+}
+ 
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(0, 74, 153, 0.4);
+}
+ 
+#qrcode {
+  margin-top: 2.5rem;
+  text-align: center;
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.15));
+}
+ 
+#reader {
+  width: 100%;
+  max-width: 440px;
+  margin: 2.5rem auto;
+  border: 4px solid #004a99;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 74, 153, 0.35);
+  overflow: hidden;
+}
+ 
+ul#slots-list,
+ul#motorcycle-list,
+ul#fourwheels-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin-top: 1.75rem;
+}
+ 
+ul#slots-list li,
+ul#motorcycle-list li,
+ul#fourwheels-list li {
+  padding: 1.3rem 1rem;
+  border-bottom: 2px solid #FCE300;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #003366;
+  background: linear-gradient(90deg, #fde047 0%, #facc15 100%);
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transition: background 0.35s ease, box-shadow 0.3s ease;
+}
+ 
+ul#slots-list li:hover,
+ul#motorcycle-list li:hover,
+ul#fourwheels-list li:hover {
+  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+ 
+/* Dashboard stats */
+.dashboard-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+ 
+.stat {
+  background: #004a99;
+  color: #FCE300;
+  padding: 2.5rem 3.5rem;
+  border-radius: 20px;
+  text-align: center;
+  flex: 1 1 200px;
+  font-weight: 700;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+ 
+.stat:hover {
+  transform: translateY(-8px) scale(1.1);
+}
+ 
+.stat h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1.1px;  
+}
+ 
+.stat p {
+  font-size: 2.8rem;
+  margin: 0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #fde047;
+}
+ 
+/* Container for the two columns in Home tab */
+#slots-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+ 
+.slots-column {
+  flex: 1 1 45%;
+  background-color: #fefefe;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  min-height: 300px;
+}
+ 
+.slots-column h3 {
+  margin-top: 0;
+  color: #004a99;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  border-bottom: 2px solid #FCE300;
+  padding-bottom: 0.5rem;
+}
+ 
+/* Dashboard Recent QR History - stacked with bold TIME IN / TIME OUT */
+#qr-history li.log-item {
+  display: flex;
+  flex-direction: column; /* stacked vertically */
+  font-size: 1rem;        /* consistent font size */
+  font-weight: 400;       /* normal weight for details */
+  color: #003366;
+  background-color: #ffffff;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+ 
+/* Make only TIME IN / TIME OUT bold */
+#qr-history li.log-item strong {
+  font-weight: 700; /* bold */
+  display: inline;  /* normal inline for text */
+}
+ 
+/* Timestamp */
+#qr-history li.log-item .log-time {
+  font-size: 0.85rem;
+  color: #002244;
+  margin-top: 0.3rem;
+}
+ 
+ 
+/* Delete button in history */
+.delete-btn {
+  background-color: #d32f2f;
+  color: #fff;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-left: 1rem;
+}
+ 
+.delete-btn:hover {
+  background-color: #9a0007;
+  transform: translateY(-2px);
+}
+ 
+/* Clear all button */
+#clear-history-btn {
+  background-color: #f57c00;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+ 
+#clear-history-btn:hover {
+  background-color: #e65100;
+  transform: translateY(-2px);
+}
+ 
+/* Responsive design */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  nav {
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+    justify-content: center;
+  }
+  nav .tab {
+    font-size: 0.9rem;
+  }
+  main {
+    padding: 2rem 1.5rem 3rem 1.5rem;
+  }
+  .tab-content {
+    padding: 2rem 1.5rem;
+  }
+  .dashboard-stats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  ul#slots-list li,
+  ul#motorcycle-list li,
+  ul#fourwheels-list li {
+    font-size: 1.15rem;
+  }
+  button {
+    width: 100%;
+  }
+  #slots-container {
+    flex-direction: column;
+  }
+  .slots-column {
+    flex: 1 1 100%;
+    margin-bottom: 2rem;
+    min-height: auto;
+  }
+}

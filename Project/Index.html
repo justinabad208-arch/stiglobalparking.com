@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ 
+  <link rel="stylesheet" href="style.css">
+ 
+  <title>STI Parking Global City</title>
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+ 
+  <!-- QR Scanner Library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.7/html5-qrcode.min.js"></script>
+ 
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+ 
+<body>
+  <header>
+    <img src="LOGO.png" width="60">
+    <h1>STI <span>PARKING</span> Global City</h1>
+  </header>
+ 
+  <nav>
+    <div class="tab active" data-tab="login" onclick="showTab('login')">Login</div>
+    <div class="tab hidden" data-tab="home" onclick="showTab('home')">Home</div>
+    <div class="tab hidden" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</div>
+    <div class="tab hidden" data-tab="generate" onclick="showTab('generate')">Generate QR Code</div>
+    <div class="tab hidden" data-tab="scan" onclick="showTab('scan')">Scan QR Code</div>
+  </nav>
+ 
+  <main>
+    <!-- LOGIN -->
+    <section id="login" class="tab-content active">
+      <h2>Login to STI PARKING GLOBAL CITY</h2>
+      <form id="loginForm" onsubmit="event.preventDefault(); login();">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Enter username" required />
+ 
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password" required />
+ 
+        <button type="submit">Login</button>
+      </form>
+ 
+      <p id="login-message" style="color: #b91c1c; margin-top: 1rem"></p>
+    </section>
+ 
+    <!-- HOME -->
+    <section id="home" class="tab-content">
+      <h2>Available Parking Slots</h2>
+   
+      <div id="slots-container">
+        <div class="slots-column" id="motorcycle-column">
+          <h3>Motorcycle Slots</h3>
+          <ul id="motorcycle-list"></ul>
+        </div>
+ 
+        <div class="slots-column" id="fourwheels-column">
+          <h3>Car Slots</h3>
+          <ul id="fourwheels-list"></ul>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab-content">
+      <h2>User Dashboard</h2>
+ 
+      <div class="dashboard-stats">
+  <div class="stat">
+    <h3 style="color:white;">Total Scans</h3>
+    <p id="total-scans">5</p>
+  </div>
+ 
+  <div class="stat">
+    <h3 style="color:white;">Available Slots</h3>
+    <p id="available-slots">3</p>
+  </div>
+</div>
+ 
+ 
+      <h3 style="margin-bottom: 10px;">Recent QR History</h3>
+ 
+      <!-- ⭐ NEW CLEAR ALL BUTTON -->
+      <button id="clear-history-btn" onclick="clearAllHistory()"
+        style="background:#b91c1c; color:white; padding:8px 14px; border:none; border-radius:6px; cursor:pointer; margin-bottom:15px;">
+        Clear All History
+      </button>
+ 
+      <!-- History List -->
+      <ul id="qr-history"></ul>
+    </section>
+ 
+    <!-- GENERATE QR -->
+<section id="generate" class="tab-content">
+  <h2>Register</h2>
+ 
+  <form id="qrForm" onsubmit="event.preventDefault(); generateQRCode();">
+    <label for="userType">User Type:</label>
+    <select id="userType" required>
+      <option value="Student">Student</option>
+      <option value="Visitor">Visitor</option>
+      <option value="Faculty/Staff">Faculty/Staff</option>
+    </select>
+ 
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter your full name" required />
+    <p id="name-error" style="color: #b91c1c; margin-top: 0.3rem; font-weight: 600; display:none;">Name must contain letters and spaces only.</p>
+ 
+    <label for="plateNumber">Plate Number:</label>
+    <input type="text" id="plateNumber" placeholder="Enter your vehicle plate number" required />
+ 
+    <label for="vehicleType">Type of Vehicle:</label>
+    <select id="vehicleType" required>
+      <option value="" disabled selected>Select type of vehicle</option>
+      <option value="Car">Car</option>
+      <option value="Motorcycle">Motorcycle</option>
+      <option value="Others">Others</option>
+    </select>
+ 
+    <button type="submit">Generate QR Code</button>
+    <button type="button" onclick="printQR()">Print QR Code</button>
+  </form>
+ 
+  <div id="qrcode"></div>
+</section>
+ 
+    <!-- SCAN QR -->
+    <section id="scan" class="tab-content">
+      <h2>Scan QR Code at Entrance</h2>
+ 
+      <div id="reader"></div>
+ 
+      <!-- Show scanned info here -->
+      <div id="scan-result" class="scan-result-box" style="white-space: pre-wrap; margin-top: 1rem; font-weight: 600; color: #003366;"></div>
+ 
+      <!-- Show filtered slots in Home style -->
+      <div id="scan-slots-container" style="display:none; margin-top: 2rem;">
+        <div class="slots-column">
+          <h3 id="scan-slot-title"></h3>
+          <ul id="scan-slots-list"></ul>
+        </div>
+      </div>
+ 
+      <button id="scan-btn" onclick="toggleScan()" style="margin-top: 1.5rem;">Scan</button>
+    </section>
+  </main>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+ 
